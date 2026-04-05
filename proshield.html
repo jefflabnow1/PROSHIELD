@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProShield Supply Co. — Complete PPE Catalog</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--black:#0A0A0A;--white:#F8F6F2;--amber:#E8A020;--amber-dark:#B87A12;--gray:#6B6B65;--gray-light:#E2E0DA;--gray-mid:#C8C6C0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--white);color:var(--black);font-size:16px;line-height:1.6;overflow-x:hidden;}
+nav.top{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:64px;background:var(--white);border-bottom:1px solid var(--gray-light);}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--black);text-decoration:none;}
+.nav-logo span{color:var(--amber);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--black);}
+.nav-cta{background:var(--black);color:var(--white)!important;padding:7px 18px;border-radius:2px;}
+.nav-cta:hover{background:var(--amber)!important;color:var(--black)!important;}
+.hero{min-height:100vh;padding:120px 5vw 80px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;border-bottom:1px solid var(--gray-light);}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber-dark);display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:2px;background:var(--amber);}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7vw,96px);font-weight:700;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:2rem;}
+.hero h1 em{font-style:normal;color:var(--amber);}
+.hero-sub{font-size:17px;font-weight:300;color:var(--gray);line-height:1.7;max-width:420px;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-primary{background:var(--black);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:14px 32px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:background 0.2s;display:inline-block;}
+.btn-primary:hover{background:var(--amber);color:var(--black);}
+.btn-secondary{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--gray-mid);transition:color 0.2s,border-color 0.2s;}
+.btn-secondary:hover{color:var(--black);border-color:var(--black);}
+.hero-visual{display:flex;flex-direction:column;gap:1px;}
+.hero-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gray-light);}
+.hero-stat{background:var(--white);padding:2rem 2.5rem;}
+.hero-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:700;line-height:1;color:var(--black);margin-bottom:6px;}
+.hero-stat-num span{color:var(--amber);}
+.hero-stat-label{font-size:13px;font-weight:400;color:var(--gray);}
+.hero-badge{background:var(--black);padding:1.5rem 2.5rem;display:flex;align-items:center;gap:1rem;}
+.hero-badge-icon{width:40px;height:40px;background:var(--amber);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.hero-badge-text{color:var(--white);font-size:13px;font-weight:400;line-height:1.5;}
+.hero-badge-text strong{display:block;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:2px;}
+nav.cat-nav{position:sticky;top:64px;z-index:90;background:var(--black);display:flex;overflow-x:auto;border-bottom:3px solid var(--amber);}
+nav.cat-nav::-webkit-scrollbar{display:none;}
+nav.cat-nav a{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#777;text-decoration:none;padding:14px 20px;white-space:nowrap;border-right:1px solid #1a1a1a;transition:color 0.2s,background 0.2s;}
+nav.cat-nav a:hover{color:var(--white);background:#111;}
+nav.cat-nav a.active{color:var(--amber);}
+.catalog{padding:0 5vw;}
+.cat-section{padding:70px 0;border-bottom:1px solid var(--gray-light);}
+.cat-section:last-child{border-bottom:none;}
+.cat-section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:2.5rem;gap:1rem;}
+.cat-section-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--amber-dark);margin-bottom:6px;}
+.cat-section-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(26px,3.5vw,44px);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:-0.01em;}
+.cat-count{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);border:1px solid var(--gray-mid);padding:5px 14px;border-radius:2px;white-space:nowrap;}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--gray-light);}
+.product-card{background:var(--white);padding:1.75rem;display:flex;flex-direction:column;gap:0.5rem;transition:background 0.18s;cursor:default;}
+.product-card:hover{background:var(--black);}
+.product-card:hover .p-sku{color:#444;}
+.product-card:hover .p-name{color:var(--white);}
+.product-card:hover .p-price{color:var(--amber);border-color:#1f1f1f;}
+.p-sku{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.18em;color:var(--gray-mid);text-transform:uppercase;transition:color 0.18s;}
+.p-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:0.02em;line-height:1.2;transition:color 0.18s;}
+.p-price{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:var(--black);line-height:1;margin-top:auto;padding-top:1rem;border-top:1px solid var(--gray-light);transition:color 0.18s,border-color 0.18s;}
+.standards{padding:80px 5vw;background:var(--black);display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;}
+.std-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--amber);margin-bottom:6px;}
+.std-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;text-transform:uppercase;line-height:1;color:var(--white);}
+.std-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;}
+.std-item{border-top:2px solid var(--amber);padding-top:1.25rem;}
+.std-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:var(--white);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+.std-desc{font-size:13px;font-weight:300;color:#888;line-height:1.55;}
+.why{padding:100px 5vw;border-bottom:1px solid var(--gray-light);}
+.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--amber-dark);margin-bottom:6px;}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:700;text-transform:uppercase;line-height:1;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:3.5rem;}
+.why-item{border-top:1px solid var(--gray-light);padding-top:1.5rem;}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:700;color:var(--gray-light);line-height:1;margin-bottom:1rem;}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.75rem;}
+.why-desc{font-size:14px;font-weight:300;color:var(--gray);line-height:1.7;}
+.cta-band{padding:80px 5vw;background:var(--amber);display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.cta-text{font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,4vw,48px);font-weight:700;text-transform:uppercase;color:var(--black);line-height:1.05;}
+.btn-dark{background:var(--black);color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:16px 36px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:opacity 0.2s;display:inline-block;}
+.btn-dark:hover{opacity:0.85;}
+footer{padding:60px 5vw 40px;background:var(--black);color:var(--white);display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;border-top:3px solid var(--amber);}
+.f-logo{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;}
+.f-logo span{color:var(--amber);}
+.f-tag{font-size:13px;font-weight:300;color:#666;line-height:1.6;max-width:240px;}
+.f-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.f-links a{font-size:14px;font-weight:300;color:#999;text-decoration:none;transition:color 0.2s;}
+.f-links a:hover{color:var(--white);}
+.f-bottom{grid-column:1/-1;border-top:1px solid #222;padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;}
+.f-copy{font-size:12px;color:#555;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{animation:fadeUp 0.6s ease both;}
+.hero h1{animation:fadeUp 0.6s 0.1s ease both;}
+.hero-sub{animation:fadeUp 0.6s 0.2s ease both;}
+.hero-actions{animation:fadeUp 0.6s 0.3s ease both;}
+.hero-visual{animation:fadeUp 0.6s 0.4s ease both;}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:100px;min-height:auto;}
+  .hero-visual{display:none;}
+  .standards{grid-template-columns:1fr;}
+  .std-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  footer{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .why-grid{grid-template-columns:1fr;}
+  .std-grid{grid-template-columns:1fr;}
+  footer{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <a class="nav-logo" href="#">PRO<span>SHIELD</span></a>
+  <ul class="nav-links">
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#standards">Standards</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Certified PPE Supplier</div>
+    <h1>Protect<br>Your<br><em>People.</em></h1>
+    <p class="hero-sub">74 industrial-grade products across 7 specialized categories. From daily site PPE to Level A Hazmat — ProShield has your workforce covered.</p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn-primary">Browse Full Catalog</a>
+      <a href="#contact" class="btn-secondary">Request a Quote →</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="hero-stat-num">74</div><div class="hero-stat-label">Products in catalog</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">7</div><div class="hero-stat-label">Specialized categories</div></div>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="hero-stat-num">48<span>h</span></div><div class="hero-stat-label">Standard delivery</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">20<span>yr</span></div><div class="hero-stat-label">Industry experience</div></div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-icon">✓</div>
+      <div class="hero-badge-text"><strong>ANSI / OSHA / NIOSH Compliant</strong>All products meet or exceed current federal safety standards.</div>
+    </div>
+  </div>
+</section>
+
+<nav class="cat-nav" id="catalog">
+  <a href="#s1">Core PPE</a>
+  <a href="#s2">Hazmat & Remediation</a>
+  <a href="#s3">Radiation & Nuclear</a>
+  <a href="#s4">Biohazard & Mold</a>
+  <a href="#s5">Cleanroom & Semi</a>
+  <a href="#s6">Electrical & Fall</a>
+  <a href="#s7">Heavy Equipment</a>
+</nav>
+
+<div class="catalog">
+
+  <div class="cat-section" id="s1">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 1</div><div class="cat-section-title">Core PPE & Site Safety</div></div>
+      <div class="cat-count">9 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #51001</div><div class="p-name">Nitrile Gloves (1,000ct Case)</div><div class="p-price">$108.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51002</div><div class="p-name">KN95 Protective Masks (50ct)</div><div class="p-price">$52.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51003</div><div class="p-name">Class 2 High-Visibility Vests (10pk)</div><div class="p-price">$88.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51004</div><div class="p-name">Bulk Hand Sanitizer (4×1 Gal Case)</div><div class="p-price">$92.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51005</div><div class="p-name">Jumbo Roll Toilet Tissue (12ct)</div><div class="p-price">$65.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51006</div><div class="p-name">ANSI-Rated Hard Hats (Type 1, Class E)</div><div class="p-price">$25.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51007</div><div class="p-name">Anti-Fog Safety Glasses (12pk)</div><div class="p-price">$45.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51008</div><div class="p-name">OSHA First Aid Kit (25-Person)</div><div class="p-price">$48.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #51009</div><div class="p-name">Traffic Cones (28" Reflective)</div><div class="p-price">$32.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s2">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 2</div><div class="cat-section-title">Hazmat, Asbestos & Lead Remediation</div></div>
+      <div class="cat-count">11 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #52001</div><div class="p-name">Tychem 5000 Level B Splash Suit</div><div class="p-price">$315.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52002</div><div class="p-name">Level A Gas-Tight Encapsulated Suit</div><div class="p-price">$1,650.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52003</div><div class="p-name">Asbestos Removal Professional Kit</div><div class="p-price">$75.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52004</div><div class="p-name">P100 HEPA Respirator Filters (Pair)</div><div class="p-price">$35.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52005</div><div class="p-name">6-Mil Asbestos Disposal Bags (50pk)</div><div class="p-price">$110.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52006</div><div class="p-name">Chemical-Resistant PVC Over-Boots</div><div class="p-price">$38.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52007</div><div class="p-name">Negative Air Machine (HEPA, 1000 CFM)</div><div class="p-price">$1,450.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52008</div><div class="p-name">Industrial HEPA Vacuum (Certified)</div><div class="p-price">$925.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52009</div><div class="p-name">Disposable Microporous Coveralls (25pk)</div><div class="p-price">$185.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52010</div><div class="p-name">Lead-Based Paint Removal Kit</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #52011</div><div class="p-name">Heavy-Duty Boot Covers Skid-Resistant (200ct)</div><div class="p-price">$240.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s3">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 3</div><div class="cat-section-title">Radiation & Nuclear Protection</div></div>
+      <div class="cat-count">5 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #53001</div><div class="p-name">Lead-Equivalent Radiation Apron (0.5mm Pb)</div><div class="p-price">$415.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53002</div><div class="p-name">Tyvek 400 D Nuclear Coveralls (25pk)</div><div class="p-price">$210.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53003</div><div class="p-name">Digital Personal Dosimeter (Tracker)</div><div class="p-price">$325.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53004</div><div class="p-name">Radiation Shielding Thyroid Collar</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #53005</div><div class="p-name">Disposable Nuclear Grade Boot Covers (100ct)</div><div class="p-price">$185.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s4">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 4</div><div class="cat-section-title">Biohazard & Mold Remediation</div></div>
+      <div class="cat-count">5 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #54001</div><div class="p-name">Full-Face Respirator w/ P100 Cartridges</div><div class="p-price">$245.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54002</div><div class="p-name">Professional Mold Remediation Kit</div><div class="p-price">$125.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54003</div><div class="p-name">Anti-Microbial Disinfectant (5 Gal)</div><div class="p-price">$195.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54004</div><div class="p-name">Biohazard Red Waste Bags (100pk)</div><div class="p-price">$75.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #54005</div><div class="p-name">Air Scrubber Carbon Filters (Pack of 4)</div><div class="p-price">$210.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s5">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 5</div><div class="cat-section-title">Semiconductor & Cleanroom Gear</div></div>
+      <div class="cat-count">5 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #55001</div><div class="p-name">ESD-Safe Anti-Static Lab Coats</div><div class="p-price">$65.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55002</div><div class="p-name">Sticky Mat Frames & Adhesive Sheets</div><div class="p-price">$115.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55003</div><div class="p-name">Laser Safety Eyewear (Fab Rated)</div><div class="p-price">$245.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55004</div><div class="p-name">Cleanroom Compatible Safety Boots</div><div class="p-price">$165.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #55005</div><div class="p-name">Stainless Steel Gowning Bench (4-foot)</div><div class="p-price">$895.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s6">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 6</div><div class="cat-section-title">Electrical & Fall Protection</div></div>
+      <div class="cat-count">9 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #56001</div><div class="p-name">40 Cal Arc Flash Protection Suit Kit</div><div class="p-price">$2,350.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56002</div><div class="p-name">12 Cal Arc Flash Protective Coveralls</div><div class="p-price">$425.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56003</div><div class="p-name">Insulated Rubber Glove Kit (1000V)</div><div class="p-price">$195.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56004</div><div class="p-name">Non-Conductive Fiberglass Ladder (8ft)</div><div class="p-price">$265.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56005</div><div class="p-name">Standard Fall Protection Harness</div><div class="p-price">$85.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56006</div><div class="p-name">Leading Edge Self-Retracting Lifeline</div><div class="p-price">$745.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56007</div><div class="p-name">Mobile Rooftop Anchor Cart</div><div class="p-price">$4,250.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56008</div><div class="p-name">Horizontal Lifeline System (60ft)</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #56009</div><div class="p-name">Tower Climbing Harness w/ Seat</div><div class="p-price">$525.00</div></div>
+    </div>
+  </div>
+
+  <div class="cat-section" id="s7">
+    <div class="cat-section-header">
+      <div><div class="cat-section-label">Section 7 — The Heavy Hitters</div><div class="cat-section-title">Heavy Site Equipment</div></div>
+      <div class="cat-count">11 Products</div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card"><div class="p-sku">SKU #57001</div><div class="p-name">Industrial Rescue Tripod (50ft Winch)</div><div class="p-price">$3,950.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57002</div><div class="p-name">Solar-Powered Site Lighting Tower</div><div class="p-price">$8,500.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57003</div><div class="p-name">Portable 3-Stage Decon Shower Unit</div><div class="p-price">$2,850.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57004</div><div class="p-name">Electric Jackhammer (60lb w/ Cart)</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57005</div><div class="p-name">Portable Site Power (5000Wh Capacity)</div><div class="p-price">$5,995.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57006</div><div class="p-name">Flammable Liquid Storage Cabinet (60G)</div><div class="p-price">$1,650.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57007</div><div class="p-name">Gravity-Fed Emergency Eyewash (16 Gal)</div><div class="p-price">$495.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57008</div><div class="p-name">Digital Real-Time Air Quality Monitor</div><div class="p-price">$1,150.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57009</div><div class="p-name">Industrial Floor Scrubber (Cordless)</div><div class="p-price">$4,200.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57010</div><div class="p-name">Heavy-Duty Jobsite Storage Chest (48")</div><div class="p-price">$925.00</div></div>
+      <div class="product-card"><div class="p-sku">SKU #57011</div><div class="p-name">Explosion-Proof Ventilation Fan</div><div class="p-price">$940.00</div></div>
+    </div>
+  </div>
+
+</div>
+
+<section class="standards" id="standards">
+  <div>
+    <div class="std-label">Compliance</div>
+    <div class="std-title">Built to Standard.</div>
+  </div>
+  <div class="std-grid">
+    <div class="std-item"><div class="std-name">OSHA 1910</div><div class="std-desc">General industry personal protective equipment standards, fully met across all product lines.</div></div>
+    <div class="std-item"><div class="std-name">ANSI/ISEA</div><div class="std-desc">American National Standards Institute certified for eye, face, head, and high-visibility gear.</div></div>
+    <div class="std-item"><div class="std-name">NIOSH</div><div class="std-desc">Respiratory protection certified through the National Institute for Occupational Safety and Health.</div></div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="sec-label">Why ProShield</div>
+  <div class="sec-title">Protection You Can Count On</div>
+  <div class="why-grid">
+    <div class="why-item"><div class="why-num">01</div><div class="why-title">Bulk & Custom Orders</div><p class="why-desc">Whether you need 10 units or 10,000, we handle volume with competitive pricing and dedicated account management.</p></div>
+    <div class="why-item"><div class="why-num">02</div><div class="why-title">Same-Day Dispatch</div><p class="why-desc">Orders placed before 2pm ship the same business day. Emergency site supply? We have expedited options ready.</p></div>
+    <div class="why-item"><div class="why-num">03</div><div class="why-title">Expert Guidance</div><p class="why-desc">Our safety specialists help you select the right equipment for your specific hazard environment — at no extra charge.</p></div>
+    <div class="why-item"><div class="why-num">04</div><div class="why-title">Branded PPE</div><p class="why-desc">Customize hard hats, vests, and coveralls with your company logo and colors. Minimums from 50 units.</p></div>
+    <div class="why-item"><div class="why-num">05</div><div class="why-title">Stock Management</div><p class="why-desc">Let us manage your PPE inventory — we monitor levels, reorder automatically, and deliver before you run out.</p></div>
+    <div class="why-item"><div class="why-num">06</div><div class="why-title">Training Resources</div><p class="why-desc">Free fit-testing guides, compliance documentation, and safety datasheets included with every order.</p></div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="cta-text">Ready to protect<br>your workforce?</div>
+  <a href="mailto:info@proshieldsupply.com" class="btn-dark">Get a Free Quote</a>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">PRO<span>SHIELD</span></div>
+    <p class="f-tag">74 industrial-grade products. 7 specialized categories. One trusted supplier for every job site.</p>
+  </div>
+  <div>
+    <div class="f-col-title">Catalog</div>
+    <ul class="f-links">
+      <li><a href="#s1">Core PPE & Site Safety</a></li>
+      <li><a href="#s2">Hazmat & Remediation</a></li>
+      <li><a href="#s3">Radiation & Nuclear</a></li>
+      <li><a href="#s4">Biohazard & Mold</a></li>
+      <li><a href="#s5">Cleanroom & Semi</a></li>
+      <li><a href="#s6">Electrical & Fall</a></li>
+      <li><a href="#s7">Heavy Equipment</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">Company</div>
+    <ul class="f-links">
+      <li><a href="#">About ProShield</a></li>
+      <li><a href="#">Compliance & Standards</a></li>
+      <li><a href="#">Custom Branding</a></li>
+      <li><a href="#">Managed Stock</a></li>
+      <li><a href="#">Careers</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="f-col-title">Contact</div>
+    <ul class="f-links">
+      <li><a href="#">info@proshieldsupply.com</a></li>
+      <li><a href="#">1-800-PRO-SAFE</a></li>
+      <li><a href="#">Find a Distributor</a></li>
+      <li><a href="#">Request a Quote</a></li>
+    </ul>
+  </div>
+  <div class="f-bottom">
+    <span class="f-copy">© 2026 ProShield Supply Co. All rights reserved.</span>
+    <span class="f-copy">Privacy Policy · Terms of Use</span>
+  </div>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.cat-section');
+const links = document.querySelectorAll('nav.cat-nav a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector('nav.cat-nav a[href="#'+e.target.id+'"]');
+      if(a) a.classList.add('active');
+    }
+  });
+},{threshold:0.25});
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
